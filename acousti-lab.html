@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f4f7fb">
+<title>AcoustiLab — Livenhaw</title>
+<style>
+:root{--ink:#14243b;--muted:#627188;--blue:#2867b2;--pale:#eaf1fa;--line:#dce4ee;--paper:#f4f7fb;--white:#fff;--navy:#10233d;--cyan:#79c8f2;--orange:#f0a15b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}.wrap{width:min(1200px,calc(100% - 40px));margin:auto}
+header{height:68px;background:#ffffffeb;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:850;letter-spacing:.14em}.brand span{color:var(--blue)}.nav a:last-child{color:var(--muted);font-size:.9rem}
+main{padding:44px 0 70px}.eyebrow{color:var(--blue);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800}
+h1{font-size:clamp(2.2rem,5vw,3.7rem);line-height:1.04;letter-spacing:-.045em;margin:10px 0}.sub{color:var(--muted);max-width:720px;margin:12px 0 28px}
+.layout{display:grid;grid-template-columns:300px 1fr;gap:18px;align-items:start}
+.panel,.card{background:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 28px #1b35500a}
+.controls{padding:20px;position:sticky;top:84px}.panel-title{font-weight:800;margin:0 0 18px}.control{margin:0 0 20px}.control-head{display:flex;justify-content:space-between;gap:10px;font-size:.9rem;font-weight:700}.value{color:var(--blue);font-variant-numeric:tabular-nums;background:var(--pale);padding:1px 7px;border-radius:6px}
+input[type=range]{width:100%;accent-color:var(--blue);margin:12px 0 2px}.range-labels{display:flex;justify-content:space-between;color:#8491a3;font-size:.72rem}
+.actions{display:flex;gap:8px;margin-top:8px}.btn{border:0;border-radius:9px;padding:10px 14px;font-weight:750;cursor:pointer;background:var(--navy);color:white}.btn.secondary{background:#edf2f8;color:var(--ink)}.btn:focus-visible,input:focus-visible{outline:3px solid #7db9ef;outline-offset:2px}
+.stage{min-width:0}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}.metric{padding:14px 15px}.metric small{display:block;color:var(--muted);font-weight:700;font-size:.72rem}.metric strong{font-size:1.45rem;letter-spacing:-.03em}.metric em{font-style:normal;color:var(--muted);font-size:.75rem}
+.visual{overflow:hidden;background:var(--navy);color:#eaf4ff}.visual-head{display:flex;align-items:center;justify-content:space-between;padding:15px 18px;border-bottom:1px solid #ffffff1b}.visual-head strong{font-size:.95rem}.visual-head span{color:#a8c0d8;font-size:.75rem}.canvas-wrap{padding:10px 12px 6px}.canvas-wrap canvas{width:100%;display:block;border-radius:9px;background:#0b1d34;aspect-ratio:1.8;touch-action:pan-y}.legend{display:flex;gap:18px;flex-wrap:wrap;padding:8px 18px 16px;color:#b8cce0;font-size:.75rem}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.lower{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.chart-card{padding:16px}.chart-card h3{margin:0 0 4px;font-size:.98rem}.chart-card p{margin:0;color:var(--muted);font-size:.78rem}.chart-card canvas{width:100%;height:190px;display:block;margin-top:8px}
+.explain{padding:20px;margin-top:12px}.explain h2{font-size:1.1rem;margin:0 0 8px}.equation{font-family:Georgia,serif;font-size:1.35rem;background:#f0f5fb;padding:14px;border-radius:10px;text-align:center;margin:12px 0}.note{color:var(--muted);font-size:.83rem}.footer{padding:22px 0;color:var(--muted);font-size:.8rem;border-top:1px solid var(--line)}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.controls{position:static}.metrics{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.wrap{width:min(100% - 24px,1200px)}main{padding-top:30px}.lower{grid-template-columns:1fr}.visual-head{align-items:flex-start;gap:10px;flex-direction:column}.metric strong{font-size:1.25rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="index.html">LIVENHAW<span>.</span></a><a href="index.html">← Back to homepage</a></div></header>
+<main class="wrap">
+  <div class="eyebrow">Scientific Playground / Acoustics</div>
+  <h1>AcoustiLab — Sound in Motion</h1>
+  <p class="sub">Explore two-dimensional acoustic wave propagation in a homogeneous medium. Adjust the source and medium properties, then observe the evolving pressure field and a receiver signal.</p>
+  <div class="layout">
+    <aside class="panel controls">
+      <h2 class="panel-title">Model parameters</h2>
+      <div class="control"><div class="control-head"><label for="freq">Source frequency, f</label><span class="value" id="freqVal">250 Hz</span></div><input id="freq" type="range" min="80" max="800" step="10" value="250"><div class="range-labels"><span>80 Hz</span><span>800 Hz</span></div></div>
+      <div class="control"><div class="control-head"><label for="speed">Sound speed, c</label><span class="value" id="speedVal">343 m/s</span></div><input id="speed" type="range" min="300" max="380" step="1" value="343"><div class="range-labels"><span>300 m/s</span><span>380 m/s</span></div></div>
+      <div class="control"><div class="control-head"><label for="amp">Source amplitude</label><span class="value" id="ampVal">1.00</span></div><input id="amp" type="range" min="0.2" max="2" step="0.05" value="1"><div class="range-labels"><span>0.20</span><span>2.00</span></div></div>
+      <div class="control"><div class="control-head"><label for="damp">Medium damping</label><span class="value" id="dampVal">0.8 %</span></div><input id="damp" type="range" min="0" max="4" step="0.1" value="0.8"><div class="range-labels"><span>0 %</span><span>4 %</span></div></div>
+      <div class="actions"><button class="btn" id="playBtn">Pause</button><button class="btn secondary" id="resetBtn">Reset</button></div>
+      <p class="note" style="margin:15px 0 0">The receiver is fixed in the field. The model uses a numerical 2D wave equation; values are illustrative rather than a calibrated room-acoustics prediction.</p>
+    </aside>
+    <section class="stage">
+      <div class="metrics">
+        <div class="card metric"><small>Wavelength, λ</small><strong id="lambda">1.37</strong> <em>m</em></div>
+        <div class="card metric"><small>Period, T</small><strong id="period">4.00</strong> <em>ms</em></div>
+        <div class="card metric"><small>Wave number, k</small><strong id="wavenumber">4.58</strong> <em>rad/m</em></div>
+        <div class="card metric"><small>Simulation time</small><strong id="simtime">0.00</strong> <em>s</em></div>
+      </div>
+      <div class="card visual">
+        <div class="visual-head"><strong>2D acoustic pressure field</strong><span>Blue = negative pressure · Orange = positive pressure</span></div>
+        <div class="canvas-wrap"><canvas id="field" width="900" height="500" aria-label="Animated two-dimensional acoustic pressure field"></canvas></div>
+        <div class="legend"><span><i class="dot" style="background:#68b9ee"></i>Negative pressure</span><span><i class="dot" style="background:#f2a15c"></i>Positive pressure</span><span><i class="dot" style="background:#d9e7f5"></i>Receiver position</span></div>
+      </div>
+      <div class="lower">
+        <div class="card chart-card"><h3>Receiver time history</h3><p>Normalized acoustic pressure at the receiver</p><canvas id="timeChart" width="600" height="260"></canvas></div>
+        <div class="card chart-card"><h3>Wave propagation guide</h3><p>Wavelength and frequency relationship</p><canvas id="waveChart" width="600" height="260"></canvas></div>
+      </div>
+      <div class="card explain">
+        <h2>Governing equation</h2>
+        <div class="equation">∂²p/∂t² = c²∇²p + s(x, y, t) − damping</div>
+        <p class="note">Here p is acoustic pressure, c is the sound speed, ∇² is the two-dimensional Laplacian, and s represents the harmonic source. The simulation solves a finite-difference form of this equation on a rectangular grid.</p>
+      </div>
+    </section>
+  </div>
+</main>
+<footer class="footer"><div class="wrap">Livenhaw · AcoustiLab · Built for learning, exploration and scientific computing.</div></footer>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const field = $('field'), ctx = field.getContext('2d');
+  const timeCanvas = $('timeChart'), tc = timeCanvas.getContext('2d');
+  const waveCanvas = $('waveChart'), wc = waveCanvas.getContext('2d');
+  const W=180,H=100,dx=0.08,sourceX=42,sourceY=50,receiverX=125,receiverY=50;
+  let p=new Float32Array(W*H), prev=new Float32Array(W*H), next=new Float32Array(W*H);
+  let running=true, simT=0, frame=0, history=[], last=0, accumulator=0;
+  const idx=(x,y)=>y*W+x;
+  const params=()=>({f:+$('freq').value,c:+$('speed').value,amp:+$('amp').value,damp:+$('damp').value/100});
+  function updateLabels(){
+    const q=params(),lambda=q.c/q.f,T=1000/q.f,k=2*Math.PI/lambda;
+    $('freqVal').textContent=q.f+' Hz';$('speedVal').textContent=q.c+' m/s';$('ampVal').textContent=q.amp.toFixed(2);$('dampVal').textContent=(q.damp*100).toFixed(1)+' %';
+    $('lambda').textContent=lambda.toFixed(2);$('period').textContent=T.toFixed(2);$('wavenumber').textContent=k.toFixed(2);
+    drawWaveGuide();
+  }
+  function clearSim(){p.fill(0);prev.fill(0);next.fill(0);simT=0;history=[];frame=0;accumulator=0;drawField();drawTime();}
+  function step(){
+    const q=params(),dt=0.000075, r=q.c*dt/dx, r2=r*r;
+    // Damped 2-D finite-difference wave equation with a smooth absorbing edge.
+    const dampBase=Math.min(.08,q.damp*dt*8);
+    for(let y=1;y<H-1;y++) for(let x=1;x<W-1;x++){
+      const i=idx(x,y), lap=p[idx(x-1,y)]+p[idx(x+1,y)]+p[idx(x,y-1)]+p[idx(x,y+1)]-4*p[i];
+      const edge=Math.min(x,y,W-1-x,H-1-y), sponge=edge<12?(12-edge)*.018:0;
+      const loss=Math.min(.2,dampBase+sponge);
+      next[i]=(2*p[i]-prev[i]+r2*lap)*(1-loss);
+    }
+    const source=idx(sourceX,sourceY);
+    next[source]+=q.amp*.12*Math.sin(2*Math.PI*q.f*simT);
+    const temp=prev;prev=p;p=next;next=temp;
+    simT+=dt;
+    if(frame%3===0){history.push({t:simT,v:p[idx(receiverX,receiverY)]});if(history.length>420)history.shift();}
+    frame++;
+  }
+  function drawField(){
+    const image=ctx.createImageData(W,H),data=image.data;
+    let max=0;for(let i=0;i<p.length;i++)max=Math.max(max,Math.abs(p[i]));
+    const scale=Math.max(.012,max*.8);
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+      const v=Math.max(-1,Math.min(1,p[idx(x,y)]/scale)),i=(y*W+x)*4;
+      if(v>=0){data[i]=Math.round(12+225*v);data[i+1]=Math.round(31+126*v);data[i+2]=Math.round(54+55*v);}
+      else{const a=-v;data[i]=Math.round(15+65*a);data[i+1]=Math.round(42+112*a);data[i+2]=Math.round(69+170*a);}
+      data[i+3]=255;
+    }
+    const off=document.createElement('canvas');off.width=W;off.height=H;off.getContext('2d').putImageData(image,0,0);
+    ctx.clearRect(0,0,field.width,field.height);ctx.imageSmoothingEnabled=true;ctx.drawImage(off,0,0,field.width,field.height);
+    const sx=field.width/W,sy=field.height/H;
+    ctx.strokeStyle='#d9e7f5';ctx.lineWidth=2;ctx.beginPath();ctx.arc(receiverX*sx,receiverY*sy,8,0,Math.PI*2);ctx.stroke();
+    ctx.fillStyle='#e8f4ff';ctx.font='14px sans-serif';ctx.fillText('Receiver',receiverX*sx+12,receiverY*sy-10);
+    ctx.fillStyle='#f3c18f';ctx.beginPath();ctx.arc(sourceX*sx,sourceY*sy,5,0,Math.PI*2);ctx.fill();
+    ctx.fillText('Source',sourceX*sx-22,sourceY*sy-14);
+  }
+  function axes(c,w,h,title){
+    c.clearRect(0,0,w,h);c.strokeStyle='#dfe6ef';c.lineWidth=1;
+    for(let j=0;j<4;j++){let y=18+j*(h-48)/3;c.beginPath();c.moveTo(42,y);c.lineTo(w-12,y);c.stroke();}
+    c.fillStyle='#75849a';c.font='11px sans-serif';c.fillText(title,42,12);
+  }
+  function drawTime(){
+    const w=timeCanvas.width,h=timeCanvas.height;axes(tc,w,h,'Pressure (normalized)');
+    const vals=history.slice(-300);if(vals.length<2)return;
+    const max=Math.max(.02,...vals.map(a=>Math.abs(a.v)));
+    tc.strokeStyle='#2879bd';tc.lineWidth=2;tc.beginPath();
+    vals.forEach((a,i)=>{const x=42+i/(vals.length-1)*(w-58),y=(h/2)-(a.v/max)*(h*.37);i?tc.lineTo(x,y):tc.moveTo(x,y)});tc.stroke();
+    tc.fillStyle='#75849a';tc.fillText('Recent time →',w-100,h-8);
+  }
+  function drawWaveGuide(){
+    const q=params(),w=waveCanvas.width,h=waveCanvas.height;axes(wc,w,h,'Illustrative sinusoidal wave');
+    const lambda=q.c/q.f,cycles=3,mid=h*.52,amp=h*.28;
+    wc.strokeStyle='#168d94';wc.lineWidth=2.5;wc.beginPath();
+    for(let x=0;x<w-54;x++){const xx=42+x,y=mid-amp*Math.sin((x/(w-54))*cycles*2*Math.PI);x?wc.lineTo(xx,y):wc.moveTo(xx,y)}wc.stroke();
+    wc.fillStyle='#75849a';wc.font='12px sans-serif';wc.fillText('λ = '+lambda.toFixed(2)+' m',w-112,h-9);
+  }
+  function animate(ts){
+    if(!last)last=ts;const elapsed=Math.min(.05,(ts-last)/1000);last=ts;
+    if(running){accumulator+=elapsed;const steps=Math.min(16,Math.floor(accumulator/.000075));for(let i=0;i<steps;i++)step();accumulator-=steps*.000075;drawField();if(frame%6<3)drawTime();}
+    $('simtime').textContent=simT.toFixed(2);
+    requestAnimationFrame(animate);
+  }
+  ['freq','speed','amp','damp'].forEach(id=>$(id).addEventListener('input',()=>{updateLabels();}));
+  $('playBtn').addEventListener('click',()=>{running=!running;$('playBtn').textContent=running?'Pause':'Play';});
+  $('resetBtn').addEventListener('click',()=>{clearSim();running=true;$('playBtn').textContent='Pause';});
+  updateLabels();clearSim();requestAnimationFrame(animate);
+})();
+</script>
+</body>
+</html>
