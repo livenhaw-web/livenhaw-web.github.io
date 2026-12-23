@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="VibraLab — interactive single-degree-of-freedom vibration simulator by Livenhaw.">
+<title>VibraLab — Livenhaw</title>
+<style>
+:root{--bg:#f1f5f9;--paper:#fff;--ink:#12253c;--muted:#607389;--line:#dce5ef;--blue:#246cb7;--teal:#007f8c;--navy:#10243b;--orange:#d47a38;--shadow:0 8px 24px #10243b08}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #8ac8ff;outline-offset:3px}header{background:#fff;border-bottom:1px solid var(--line)}.nav{max-width:1380px;margin:auto;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.07em}.logo{width:28px;height:28px;border-radius:7px;background:var(--navy);display:grid;place-items:center;color:#9edaff;font-size:18px}.back{font-size:13px;color:var(--muted);font-weight:600}.back:hover{color:var(--blue)}main{max-width:1380px;padding:28px;margin:auto}.intro{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}.intro h1{font-size:clamp(28px,4vw,39px);line-height:1.12;letter-spacing:-.045em;margin:0 0 7px}.intro p{color:var(--muted);margin:0}.equation{font:18px Georgia,serif;background:#e5edf6;border:1px solid #d4e0ef;border-radius:8px;padding:11px 16px;white-space:nowrap}.layout{display:grid;grid-template-columns:292px minmax(0,1fr);gap:18px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}.panel-head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}.panel-head h2,.panel-head h3{font-size:15px;margin:0;font-weight:700}.muted{color:var(--muted);font-size:12px}.controls{padding:16px 18px 19px}.control{margin:0 0 19px}.label-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;gap:8px}.label-row label{font-size:13px;font-weight:650}.value{font:600 12px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--blue);background:#edf4fc;border-radius:5px;padding:3px 6px;white-space:nowrap}input[type=range]{width:100%;margin:0;accent-color:var(--blue);cursor:pointer}.limits{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:2px}.button{border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);padding:8px 12px;font-weight:650;font-size:12px;transition:.15s}.button:hover{background:#edf4fc;border-color:#b4cde9}.button.primary{background:var(--navy);color:#fff;border-color:var(--navy)}.button.primary:hover{background:#23476e}.btns{display:flex;gap:8px;flex-wrap:wrap}.controls .btns>.button{flex:1}.work{display:grid;gap:16px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.metric{background:#fff;border:1px solid var(--line);border-radius:10px;padding:13px 14px;min-width:0}.metric small{display:block;font-size:11px;color:var(--muted);font-weight:600}.metric strong{font-size:clamp(18px,2.2vw,26px);letter-spacing:-.045em;line-height:1.35;font-variant-numeric:tabular-nums}.metric span{font-size:11px;color:var(--muted)}.model{background:var(--navy);color:#e8f2ff;border-radius:12px;overflow:hidden}.model .panel-head{border-color:#294563}.model .muted{color:#a3bad3}.model .button{background:#263f5b;border-color:#496683;color:#e8f2ff}.model .button:hover{background:#355575}.model canvas{display:block;width:100%;height:205px}.model-foot{display:flex;justify-content:space-between;gap:12px;padding:9px 18px 14px;color:#a9bfd5;font:11px ui-monospace,monospace;flex-wrap:wrap}.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.chart-wrap{padding:8px 8px 6px}.chart-wrap canvas{width:100%;height:245px;display:block}.legend{display:flex;gap:13px;flex-wrap:wrap;padding:0 14px 12px;font-size:11px;color:var(--muted)}.legend span:before{content:"";display:inline-block;width:13px;height:3px;vertical-align:middle;margin-right:5px;background:var(--blue)}.legend .orange:before{background:var(--orange)}.legend .teal:before{background:var(--teal)}.notes{padding:16px 18px}.notes h2{font-size:15px;margin:0 0 7px}.notes p{margin:5px 0;color:var(--muted);font-size:12px}.notes code{font-size:12px;color:var(--ink);font-family:ui-monospace,monospace}.footer{padding:22px;color:var(--muted);text-align:center;font-size:12px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@media(max-width:1060px){.layout{grid-template-columns:255px minmax(0,1fr)}.charts{grid-template-columns:1fr}.chart-wrap canvas{height:240px}}
+@media(max-width:720px){.nav{padding:12px 16px}main{padding:17px 14px}.intro{align-items:start;flex-direction:column;gap:12px}.equation{font-size:16px}.layout{grid-template-columns:1fr}.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}.control{margin:0}.controls .btns{grid-column:1/-1}.metrics{grid-template-columns:1fr 1fr}.metric{padding:11px}.model canvas{height:190px}.chart-wrap canvas{height:245px}}
+@media(max-width:380px){.controls{grid-template-columns:1fr}.model .panel-head{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header><div class="nav"><a class="brand" href="./index.html"><span class="logo" aria-hidden="true">∿</span>LIVENHAW<span style="color:var(--muted);font-weight:500;letter-spacing:0">/ VibraLab</span></a><a href="./index.html" class="back">← Back to homepage</a></div></header>
+<main>
+<div class="intro"><div><h1>Single-degree-of-freedom vibration</h1><p>Explore the response of a damped oscillator under harmonic excitation.</p></div><div class="equation" aria-label="m x double dot plus c x dot plus k x equals F zero cosine omega t">mẍ + cẋ + kx = F₀ cos(ωt)</div></div>
+<div class="layout">
+<aside class="panel" aria-label="Model parameters">
+<div class="panel-head"><h2>Model parameters</h2><span class="muted">SI units</span></div>
+<div class="controls">
+<div class="control"><div class="label-row"><label for="mass">Mass, m</label><output id="massVal" class="value"></output></div><input id="mass" type="range" min=".5" max="10" step=".1" value="2"><div class="limits"><span>0.5 kg</span><span>10 kg</span></div></div>
+<div class="control"><div class="label-row"><label for="stiffness">Stiffness, k</label><output id="stiffnessVal" class="value"></output></div><input id="stiffness" type="range" min="100" max="2000" step="20" value="800"><div class="limits"><span>100 N/m</span><span>2,000 N/m</span></div></div>
+<div class="control"><div class="label-row"><label for="damping">Damping ratio, ζ</label><output id="dampingVal" class="value"></output></div><input id="damping" type="range" min=".01" max=".6" step=".01" value=".08"><div class="limits"><span>0.01</span><span>0.60</span></div></div>
+<div class="control"><div class="label-row"><label for="force">Force amplitude, F₀</label><output id="forceVal" class="value"></output></div><input id="force" type="range" min="1" max="50" step="1" value="10"><div class="limits"><span>1 N</span><span>50 N</span></div></div>
+<div class="control"><div class="label-row"><label for="frequency">Excitation frequency, f</label><output id="frequencyVal" class="value"></output></div><input id="frequency" type="range" min=".1" max="15" step=".1" value="3"><div class="limits"><span>0.1 Hz</span><span>15 Hz</span></div></div>
+<div class="btns"><button class="button" id="reset">Reset</button><button class="button primary" id="csv">Export CSV</button></div>
+</div></aside>
+<div class="work">
+<div class="metrics" aria-live="polite">
+<div class="metric"><small>Natural frequency</small><strong id="fn"></strong> <span>Hz</span></div>
+<div class="metric"><small>Damping coefficient</small><strong id="c"></strong> <span>N·s/m</span></div>
+<div class="metric"><small>Steady amplitude</small><strong id="amp"></strong> <span>mm</span></div>
+<div class="metric"><small>Phase lag</small><strong id="phase"></strong> <span>°</span></div>
+</div>
+<div class="model">
+<div class="panel-head"><h2>Mass–spring–damper model</h2><div class="btns"><button class="button" id="play">Pause</button><button class="button" id="restart">Restart</button></div></div>
+<canvas id="model" role="img" aria-label="Animated mass spring damper schematic with applied harmonic force"></canvas>
+<div class="model-foot"><span id="clock">t = 0.00 s</span><span id="disp">x = 0.00 mm</span><span>Motion visually scaled · loops at 8 s</span></div>
+</div>
+<div class="charts">
+<div class="panel"><div class="panel-head"><h3>Time response</h3><span class="muted">x(0) = ẋ(0) = 0</span></div><div class="chart-wrap"><canvas id="time" role="img" aria-label="Displacement versus time, transient and steady state comparison"></canvas></div><div class="legend"><span>Total response</span><span class="orange">Steady state</span></div></div>
+<div class="panel"><div class="panel-head"><h3>Frequency response</h3><span class="muted">Receptance |H(f)|</span></div><div class="chart-wrap"><canvas id="frf" role="img" aria-label="Steady-state displacement per unit force versus frequency"></canvas></div><div class="legend"><span class="teal">Magnitude</span><span class="orange">Excitation frequency</span></div></div>
+</div>
+<div class="panel notes"><h2>Model assumptions & equations</h2><p>Linear spring, viscous damping, constant harmonic force, zero initial displacement and velocity. The slider range is underdamped (0 &lt; ζ &lt; 1).</p><p><code>ωₙ = √(k/m) · c = 2ζ√(km) · H(ω) = 1/(k − mω² + i cω)</code></p><p>Displacement is computed analytically, including the decaying transient. Frequency response is the steady-state displacement per unit force. For learning and preliminary analysis, not validated engineering design.</p></div>
+</div></div>
+</main>
+<footer class="footer">VibraLab · Livenhaw · Shanghai Jiao Tong University</footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const ids=['mass','stiffness','damping','force','frequency'];
+const defaults=[2,800,.08,10,3];
+const T=8, N=1000;
+let p, data, scaleX, running=!matchMedia('(prefers-reduced-motion: reduce)').matches, t=0, last=0;
+const colors={ink:'#12253c',muted:'#607389',line:'#e3ebf3',blue:'#246cb7',teal:'#007f8c',orange:'#d47a38'};
+function parameters(m,k,z,F,f){
+  const wn=Math.sqrt(k/m), c=2*z*Math.sqrt(k*m), w=2*Math.PI*f, alpha=z*wn, wd=wn*Math.sqrt(1-z*z);
+  const D=k-m*w*w,E=c*w,Q=D*D+E*E;
+  const A=F*D/Q,B=F*E/Q,C=-A,G=(alpha*C-w*B)/wd;
+  return {m,k,z,F,f,wn,c,w,alpha,wd,A,B,C,G,amp:F/Math.sqrt(Q),phase:Math.atan2(E,D)*180/Math.PI};
+}
+function steady(t,p){return p.A*Math.cos(p.w*t)+p.B*Math.sin(p.w*t)}
+function response(t,p){return steady(t,p)+Math.exp(-p.alpha*t)*(p.C*Math.cos(p.wd*t)+p.G*Math.sin(p.wd*t))}
+function receptance(f,p){const w=2*Math.PI*f;return 1000/Math.hypot(p.k-p.m*w*w,p.c*w)}
+function fit(canvas){
+ const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(window.devicePixelRatio||1,2);
+ if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}
+ const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);return {ctx,w,h}
+}
+function line(ctx,points,color,width=1.5,dash=[]){ctx.save();ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();ctx.restore()}
+function label(ctx,s,x,y,color=colors.muted,align='center',size=11){ctx.fillStyle=color;ctx.textAlign=align;ctx.font=size+'px system-ui,sans-serif';ctx.fillText(s,x,y)}
+function plot(canvas,series,range,xlabel,ylabel,marker){
+ const {ctx,w,h}=fit(canvas), l=60,r=14,b=36,top=27,ww=Math.max(20,w-l-r),hh=h-b-top;
+ const [xmin,xmax,ymin,ymax]=range, X=x=>l+(x-xmin)/(xmax-xmin)*ww,Y=y=>top+(ymax-y)/(ymax-ymin)*hh;
+ const fmt=v=>Math.abs(v)>=1000?v.toExponential(1):Number(v.toPrecision(3)).toString();
+ for(let i=0;i<=4;i++){const x=xmin+(xmax-xmin)*i/4,y=ymin+(ymax-ymin)*i/4;line(ctx,[[X(x),top],[X(x),top+hh]],colors.line);line(ctx,[[l,Y(y)],[l+ww,Y(y)]],colors.line);label(ctx,fmt(x),X(x),h-19);label(ctx,fmt(y),l-7,Y(y)+4,colors.muted,'right')}
+ line(ctx,[[l,top],[l,top+hh],[l+ww,top+hh]],'#afc0d0',1.2);
+ label(ctx,ylabel,l,14,colors.muted,'left');label(ctx,xlabel,l+ww/2,h-4);
+ ctx.save();ctx.beginPath();ctx.rect(l,top,ww,hh);ctx.clip();
+ for(const s of series)line(ctx,s.points.map(([x,y])=>[X(x),Y(y)]),s.color,s.width||1.7,s.dash||[]);
+ if(marker){line(ctx,[[X(marker.x),top],[X(marker.x),top+hh]],colors.orange,1.2,[4,4]);if(Number.isFinite(marker.y)){ctx.beginPath();ctx.arc(X(marker.x),Y(marker.y),4,0,Math.PI*2);ctx.fillStyle=colors.orange;ctx.fill();ctx.strokeStyle='white';ctx.lineWidth=1.3;ctx.stroke()}}
+ ctx.restore()
+}
+function arrow(ctx,x1,y1,x2,y2,color){line(ctx,[[x1,y1],[x2,y2]],color,2);const a=Math.atan2(y2-y1,x2-x1);line(ctx,[[x2-9*Math.cos(a-.55),y2-9*Math.sin(a-.55)],[x2,y2],[x2-9*Math.cos(a+.55),y2-9*Math.sin(a+.55)]],color,2)}
+function drawModel(){
+ const {ctx,w,h}=fit($('model')),wall=w*.11,base=w*.60,boxW=Math.min(90,w*.20),boxH=70,y=h*.5;
+ const real=response(t,p),dx=real/scaleX*Math.min(w*.13,95),x=base+dx,edge=x-boxW/2;
+ for(let i=0;i<8;i++)line(ctx,[[wall-10,y-48+i*14],[wall,y-58+i*14]],'#446681',1);
+ line(ctx,[[wall,y-59],[wall,y+58]],'#b3cbe3',3);
+ line(ctx,[[wall,y+52],[w*.91,y+52]],'#42617e',1);
+ line(ctx,[[base,y-50],[base,y+53]],'#66829c',1,[4,5]);
+ let sy=y-20,start=wall+14,end=edge-14,pts=[[wall,sy],[start,sy]];
+ for(let i=0;i<=14;i++)pts.push([start+(end-start)*i/14,sy+(i===0||i===14?0:(i%2?10:-10))]);
+ pts.push([edge,sy]);line(ctx,pts,'#8bcaff',2);label(ctx,'k',wall+(edge-wall)*.5,sy-15,'#a9cde9');
+ const dy=y+21,mid=wall+(edge-wall)*.57;line(ctx,[[wall,dy],[mid-20,dy]],'#a9cde9',2);ctx.strokeStyle='#a9cde9';ctx.lineWidth=1.7;ctx.strokeRect(mid-20,dy-11,30,22);line(ctx,[[mid,dy-9],[mid,dy+9]],'#8bcaff',2.5);line(ctx,[[mid,dy],[edge,dy]],'#a9cde9',2);label(ctx,'c',mid,dy+27,'#a9cde9');
+ ctx.fillStyle='#264b70';ctx.strokeStyle='#9bd3ff';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(edge,y-boxH/2,boxW,boxH,5);ctx.fill();ctx.stroke();label(ctx,'m',x,y+5,'#e8f4ff','center',19);
+ const force=Math.cos(p.w*t),len=Math.abs(force)*Math.min(65,w*.13);
+ if(len>1){if(force>=0)arrow(ctx,x+boxW/2+6,y,x+boxW/2+6+len,y,'#f9b47d');else arrow(ctx,x+boxW/2+6+len,y,x+boxW/2+6,y,'#f9b47d')};
+ label(ctx,'F(t)',Math.min(w-25,x+boxW/2+24),y-18,'#f9b47d');
+ label(ctx,'equilibrium',base,y+72,'#a3bad3','center',10);
+ $('clock').textContent='t = '+t.toFixed(2)+' s';$('disp').textContent='x = '+(real*1000).toFixed(2)+' mm';
+}
+function drawCharts(){
+ const ts=data.map(d=>[d.t,d.x]),ss=data.map(d=>[d.t,d.steady]),max=Math.max(.01,...data.map(d=>Math.max(Math.abs(d.x),Math.abs(d.steady))))*1.10;
+ plot($('time'),[{points:ts,color:colors.blue},{points:ss,color:colors.orange,dash:[5,4],width:1.2}],[0,T,-max,max],'Time (s)','Displacement (mm)');
+ const fn=p.wn/(2*Math.PI),fmax=Math.max(15,2.5*fn,1.15*p.f),freqs=Array.from({length:1601},(_,i)=>{let f=fmax*i/1600;return [f,receptance(f,p)]});
+ const peak=fn*Math.sqrt(1-2*p.z*p.z),ymax=1.10*Math.max(receptance(peak,p),...freqs.map(d=>d[1]));
+ plot($('frf'),[{points:freqs,color:colors.teal,width:2}],[0,fmax,0,ymax],'Frequency (Hz)','Receptance (mm/N)',{x:p.f,y:receptance(p.f,p)})
+}
+function update(){
+ const vals=ids.map(id=>Number($(id).value));p=parameters(...vals);
+ $('massVal').textContent=p.m.toFixed(1)+' kg';$('stiffnessVal').textContent=p.k.toFixed(0)+' N/m';$('dampingVal').textContent=p.z.toFixed(2);$('forceVal').textContent=p.F.toFixed(0)+' N';$('frequencyVal').textContent=p.f.toFixed(1)+' Hz';
+ $('fn').textContent=(p.wn/(2*Math.PI)).toFixed(2);$('c').textContent=p.c.toFixed(2);$('amp').textContent=(p.amp*1000).toFixed(2);$('phase').textContent=p.phase.toFixed(1);
+ data=Array.from({length:N+1},(_,i)=>{const t=i*T/N;return {t,x:response(t,p)*1000,steady:steady(t,p)*1000}});
+ scaleX=Math.max(.0001,...data.map(d=>Math.abs(d.x)/1000));t=0;drawCharts();drawModel()
+}
+function setRunning(v){running=v;$('play').textContent=v?'Pause':'Play';$('play').setAttribute('aria-pressed',String(v))}
+ids.forEach(id=>$(id).addEventListener('input',update));
+$('reset').addEventListener('click',()=>{ids.forEach((id,i)=>$(id).value=defaults[i]);update()});
+$('play').addEventListener('click',()=>setRunning(!running));$('restart').addEventListener('click',()=>{t=0;drawModel()});
+$('csv').addEventListener('click',()=>{const header='time_s,total_displacement_mm,steady_state_displacement_mm\n';const rows=data.map(d=>[d.t.toFixed(6),d.x.toFixed(8),d.steady.toFixed(8)].join(',')).join('\n');const url=URL.createObjectURL(new Blob([header+rows],{type:'text/csv'}));const a=document.createElement('a');a.href=url;a.download='vibralab-time-response.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{drawCharts();drawModel()},100)});
+function frame(now){if(running){if(last)t=(t+Math.min(.06,(now-last)/1000))%T;drawModel()}last=now;requestAnimationFrame(frame)}
+setRunning(running);update();requestAnimationFrame(frame);
+</script>
+</body>
+</html>
