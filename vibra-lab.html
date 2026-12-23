@@ -12,7 +12,9 @@
 @media(max-width:720px){.nav{padding:12px 16px}main{padding:17px 14px}.intro{align-items:start;flex-direction:column;gap:12px}.equation{font-size:16px}.layout{grid-template-columns:1fr}.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}.control{margin:0}.controls .btns{grid-column:1/-1}.metrics{grid-template-columns:1fr 1fr}.metric{padding:11px}.model canvas{height:190px}.chart-wrap canvas{height:245px}}
 @media(max-width:380px){.controls{grid-template-columns:1fr}.model .panel-head{flex-wrap:wrap}}
 </style>
-</head>
+<style>
+.head:has(.v4-controls),.panel-head:has(.v4-speed){flex-wrap:wrap;gap:8px}.v4-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.v4-btn,.v4-speed select{font:inherit;font-size:12px;font-weight:650;color:inherit;border:1px solid #8298ab;background:transparent;border-radius:6px;padding:7px 9px;cursor:pointer}.v4-speed{font-size:12px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.v4-speed select option{color:#14283e;background:white}.v4-study{margin:26px 0 12px;padding:clamp(16px,3vw,28px);background:#fff;color:#14283e;border:1px solid #dce5ee;border-radius:13px;line-height:1.65}.v4-study h2{margin:0 0 12px;font-size:1.25rem}.v4-study h3{font-size:1rem;margin:0 0 6px}.v4-study p{margin:0 0 10px;color:#465c70}.v4-study .v4-eq{font-size:1.05rem;background:#eef4fa;padding:12px;border-radius:8px;font-family:Georgia,serif;overflow-wrap:anywhere}.v4-study-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:18px}.v4-study ol{padding-left:20px;margin:0}.v4-study li{margin:4px 0}.v4-study details{margin-top:14px;border-top:1px solid #dce5ee;padding-top:10px}.v4-study summary{cursor:pointer;font-weight:700;color:#28658c}.v4-links{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px;border-top:1px solid #dce5ee;padding-top:14px}.v4-links a{color:#28658c;font-weight:700;text-decoration:none}.v4-note{font-size:12px;color:#66798d}.v4-compare{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:8px 14px;font-size:12px}.v4-compare select{font:inherit;color:#14283e;background:white;padding:4px;border:1px solid #b6c9db;border-radius:4px}.v4-time{min-height:240px;width:100%;display:block}.v4-controls button:focus-visible,.v4-speed select:focus-visible{outline:2px solid #72b6e8;outline-offset:2px}@media(max-width:650px){.v4-study-grid{grid-template-columns:1fr}.v4-controls{gap:5px}.v4-study{padding:15px}}
+</style></head>
 <body>
 <header><div class="nav"><a class="brand" href="./index.html"><span class="logo" aria-hidden="true">∿</span>LIVENHAW<span style="color:var(--muted);font-weight:500;letter-spacing:0">/ VibraLab</span></a><a href="./index.html" class="back">← Back to homepage</a></div></header>
 <main>
@@ -36,7 +38,7 @@
 <div class="metric"><small>Phase lag</small><strong id="phase"></strong> <span>°</span></div>
 </div>
 <div class="model">
-<div class="panel-head"><h2>Mass–spring–damper model</h2><div class="btns"><button class="button" id="play">Pause</button><button class="button" id="restart">Restart</button></div></div>
+<div class="panel-head"><h2>Mass–spring–damper model</h2><div class="btns"><button class="button" id="play">Pause</button><button class="button" id="restart">Restart</button><label class="v4-speed">Speed <select id="v4speed" aria-label="Playback speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label></div></div>
 <canvas id="model" role="img" aria-label="Animated mass spring damper schematic with applied harmonic force"></canvas>
 <div class="model-foot"><span id="clock">t = 0.00 s</span><span id="disp">x = 0.00 mm</span><span>Motion visually scaled · loops at 8 s</span></div>
 </div>
@@ -46,7 +48,7 @@
 </div>
 <div class="panel notes"><h2>Model assumptions & equations</h2><p>Linear spring, viscous damping, constant harmonic force, zero initial displacement and velocity. The slider range is underdamped (0 &lt; ζ &lt; 1).</p><p><code>ωₙ = √(k/m) · c = 2ζ√(km) · H(ω) = 1/(k − mω² + i cω)</code></p><p>Displacement is computed analytically, including the decaying transient. Frequency response is the steady-state displacement per unit force. For learning and preliminary analysis, not validated engineering design.</p></div>
 </div></div>
-</main>
+<section class="v4-study" lang="zh-CN" aria-label="Learning guide"><h2>V4 Study guide · 单自由度振动</h2><div class="v4-eq">mẍ + cẋ + kx = F₀ cos(ωt)</div><div class="v4-study-grid"><div><h3>参数与物理意义</h3><p>质量 m 决定惯性，刚度 k 决定恢复力，阻尼比 ζ = c/(2√(km)) 决定耗散；激励频率 f 与固有频率 fₙ = √(k/m)/(2π) 的比值决定共振附近的响应。</p><h3>方程从哪里来？</h3><p>由牛顿第二定律，弹簧力 −kx、黏性阻尼力 −cẋ 与外力相加为 mẍ。令稳态 x = Re(Xeⁱωᵗ)，得到 X = F₀/(k − mω² + i cω)。</p><h3>工程应用</h3><p>设备隔振、机器支座、共振诊断。</p></div><div><h3>动手实验</h3><ol><li>固定 m、k，扫激励频率，找到频响峰。</li><li>提高阻尼比，观察峰值与相位。</li><li>对比总响应与稳态响应，辨认衰减的瞬态。</li></ol><details><summary>思考题：为什么有阻尼时位移频响峰可以低于固有频率？</summary><p>对 ζ &lt; 1/√2，峰值频率 fᵣ = fₙ√(1−2ζ²)；阻尼更大时无正频率共振峰。</p></details></div></div><details><summary>模型假设与适用范围</summary><p>线性、欠阻尼、单一简谐外力、零初始位移与速度。动画位移经过放大。</p></details><div class="v4-links"><a href="index.html#playground">← All laboratories</a><a href="modal-lab.html">ModalLab →</a></div></section></main>
 <footer class="footer">VibraLab · Livenhaw · Shanghai Jiao Tong University</footer>
 <script>
 "use strict";
@@ -123,8 +125,9 @@ $('reset').addEventListener('click',()=>{ids.forEach((id,i)=>$(id).value=default
 $('play').addEventListener('click',()=>setRunning(!running));$('restart').addEventListener('click',()=>{t=0;drawModel()});
 $('csv').addEventListener('click',()=>{const header='time_s,total_displacement_mm,steady_state_displacement_mm\n';const rows=data.map(d=>[d.t.toFixed(6),d.x.toFixed(8),d.steady.toFixed(8)].join(',')).join('\n');const url=URL.createObjectURL(new Blob([header+rows],{type:'text/csv'}));const a=document.createElement('a');a.href=url;a.download='vibralab-time-response.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
 let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{drawCharts();drawModel()},100)});
-function frame(now){if(running){if(last)t=(t+Math.min(.06,(now-last)/1000))%T;drawModel()}last=now;requestAnimationFrame(frame)}
+function frame(now){if(running){if(last)t=(t+Math.min(.06,(now-last)/1000)*+$("v4speed").value)%T;drawModel()}last=now;requestAnimationFrame(frame)}
 setRunning(running);update();requestAnimationFrame(frame);
 </script>
 </body>
 </html>
+
